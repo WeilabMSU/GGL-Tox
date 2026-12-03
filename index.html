@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GGL-Tox: geometric graph learning for toxicity prediction. Download the software, trained model, and supporting data from UGA Open Scholar.">
+  <meta name="color-scheme" content="light">
+  <title>GGL-Tox | Geometric Graph Learning</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap header-inner">
+  <a class="brand" href="#top" aria-label="WeiLab@UGA home">WeiLab@UGA</a>
+  <nav aria-label="Main navigation">
+    <a href="#overview">Overview</a>
+    <a href="#documentation">Usage</a>
+    <a href="#downloads">Download</a>
+    <a href="#publication">Publication</a>
+  </nav>
+</div></header>
+
+<main class="wrap" id="main">
+  <div class="intro">
+    <h1>GGL-Tox</h1>
+    <p class="subtitle">Geometric Graph Learning for Toxicity Prediction</p>
+    <p class="lead">A molecular classification approach based on geometric graph descriptors for local toxicity prediction.</p>
+    <div class="intro-links">
+      <a href="https://openscholar.uga.edu/record/28514?v=zip">Download software and model</a>
+      <a href="#documentation">Usage</a>
+      <a href="#publication">Publication</a>
+    </div>
+  </div>
+
+  <section id="overview" aria-labelledby="overview-title">
+    <h2 id="overview-title">Overview</h2>
+    <p>GGL-Tox combines multiscale weighted colored graph features with gradient-boosting decision trees. Element-specific interactions encode molecular geometry, and statistical descriptors summarize the interaction weights for classification.</p>
+    <p>The local software computes 1,470 descriptors and applies the supplied trained binary classifier.</p>
+    <div class="feature-grid">
+      <div>
+        <h3>Molecule input</h3>
+        <p>One prepared MOL2 or PDB structure</p>
+      </div>
+      <div>
+        <h3>Requirements</h3>
+        <p>Python 3 and NumPy</p>
+      </div>
+      <div>
+        <h3>Output</h3>
+        <p>Predicted model class: 0 or 1</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="documentation" aria-labelledby="documentation-title">
+    <h2 id="documentation-title">Usage</h2>
+    <p>The download includes the trained model, molecular feature calculation code, and a sample molecule in both input formats. Python 3.12 with the included requirements file reproduces the tested software environment.</p>
+
+    <h3>1. Install and check</h3>
+    <div class="code-block">
+      <pre><code id="code-setup">unzip GGL-Tox_software.zip
+cd GGL-Tox_software
+python3 -m pip install -r requirements.txt
+python3 predict.py --check</code></pre>
+      <button type="button" class="copy-btn" data-copy="code-setup" aria-label="Copy setup commands">Copy</button>
+    </div>
+
+    <h3>2. Classify a molecule</h3>
+    <div class="code-block">
+      <pre><code id="code-run">python3 predict.py --input examples/molecule.mol2 --out results</code></pre>
+      <button type="button" class="copy-btn" data-copy="code-run" aria-label="Copy prediction command">Copy</button>
+    </div>
+
+    <p>For a PDB input, replace the input path with your <code>.pdb</code> file. The predicted class is saved to <code>results/pred_result.txt</code> and <code>results/result.txt</code>. The output folder also includes the model probability, geometric graph features, and run information. Use a new output directory for each calculation.</p>
+
+    <div class="note">Provide a single prepared molecule with three-dimensional coordinates and the intended explicit hydrogens. The included example is for checking the software installation.</div>
+
+    <p>See the included <code>README.md</code> for input preparation, the original class-label convention, and the scope of the supplied model.</p>
+  </section>
+
+  <section id="downloads" aria-labelledby="downloads-title">
+    <h2 id="downloads-title">Download</h2>
+    <ul class="download-list">
+      <li>
+        <a href="https://openscholar.uga.edu/record/28514?v=zip">GGL-Tox software, model, and data</a>
+        <span>UGA Open Scholar · ZIP archive</span>
+      </li>
+    </ul>
+    <p class="small">The archived package is hosted by UGA Open Scholar and includes the command-line tool, trained model, feature calculation code, supporting data, and sample structures.</p>
+  </section>
+
+  <section id="publication" aria-labelledby="publication-title">
+    <h2 id="publication-title">Publication</h2>
+    <ol class="refs">
+      <li>
+        <a class="title" href="https://doi.org/10.1021/acs.jcim.0c01294">GGL-Tox: Geometric Graph Learning for Toxicity Prediction</a>
+        <p>Jian Jiang, Rui Wang, and Guo-Wei Wei.<br>
+        <em>Journal of Chemical Information and Modeling</em>, 61(4), 1691–1700 (2021).<br>
+        DOI: 10.1021/acs.jcim.0c01294</p>
+      </li>
+    </ol>
+  </section>
+</main>
+
+<footer><div class="wrap">GGL-Tox · Wei Lab</div></footer>
+
+<script>
+  document.querySelectorAll('.copy-btn[data-copy]').forEach(button => {
+    button.addEventListener('click', async () => {
+      const el = document.getElementById(button.dataset.copy);
+      if (!el) return;
+      try {
+        await navigator.clipboard.writeText(el.textContent);
+        button.textContent = 'Copied';
+      } catch (_) {
+        button.textContent = 'Select to copy';
+      }
+      setTimeout(() => button.textContent = 'Copy', 1800);
+    });
+  });
+</script>
+</body>
+</html>
